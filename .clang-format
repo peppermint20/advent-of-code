@@ -1,6 +1,6 @@
 ---
 # Project
-Standard: c++17
+Standard: c++23
 ColumnLimit: 120
 
 # Indentation
