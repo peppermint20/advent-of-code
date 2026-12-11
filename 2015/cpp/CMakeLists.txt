@@ -16,3 +16,4 @@ add_executable(main
 )
 
 target_include_directories(main PUBLIC include days include/solution thirdparty)
+target_compile_definitions(main PRIVATE AOC_ROOT_DIR="${CMAKE_SOURCE_DIR}")

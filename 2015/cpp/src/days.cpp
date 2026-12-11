@@ -7,14 +7,18 @@
 #include "day5.hpp"
 #include "day6.hpp"
 
+#include <filesystem>
+namespace fs = std::filesystem;
 Days::Days()
 {
-    m_map[1] = std::make_unique<Day1>("./inputs/day1.txt");
-    m_map[2] = std::make_unique<Day2>("./inputs/day2.txt");
-    m_map[3] = std::make_unique<Day3>("./inputs/day3.txt");
-    m_map[4] = std::make_unique<Day4>("./inputs/day4.txt");
-    m_map[5] = std::make_unique<Day5>("./inputs/day5.txt");
-    m_map[6] = std::make_unique<Day6>("./inputs/day6.txt");
+    const fs::path root = AOC_ROOT_DIR;
+
+    m_map[1] = std::make_unique<Day1>((root / "inputs/day1.txt").string());
+    m_map[2] = std::make_unique<Day2>((root / "inputs/day2.txt").string());
+    m_map[3] = std::make_unique<Day3>((root / "inputs/day3.txt").string());
+    m_map[4] = std::make_unique<Day4>((root / "inputs/day4.txt").string());
+    m_map[5] = std::make_unique<Day5>((root / "inputs/day5.txt").string());
+    m_map[6] = std::make_unique<Day6>((root / "inputs/day6.txt").string());
 }
 void Days::run(int day, int part)
 {

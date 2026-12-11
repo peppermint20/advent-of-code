@@ -1,15 +1,25 @@
 #ifndef SCAFFOLD_HPP
 #define SCAFFOLD_HPP
-#include <format>
-#include <fstream>
+
+/* USAGE
+
+Scaffold scaffold{DAY} ... 
+
+
+
+
+*/
 class Scaffold
 {
 public:
     Scaffold(int day);
     void create();
+    void printcwd();
 
 private:
-    int m_day;
+    void createHeader();
+    void createSrc();
+    int  m_day;
 };
 
 #endif
