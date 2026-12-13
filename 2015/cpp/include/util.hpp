@@ -22,8 +22,7 @@ void ltrim(std::string& s);
 void rtrim(std::string& s);
 void trim(std::string& s);
 
-std::string replace(const std::string& src, std::string_view search, std::string_view replace);
-
+std::string              replace(std::string src, std::string_view search, std::string_view replace_str);
 std::string              read_input(const std::string& path);
 std::vector<std::string> string_to_vec(const std::string& input, std::string_view delim);
 

@@ -3,6 +3,7 @@
 
 namespace util
 {
+
 void ltrim(std::string& s)
 {
     s.erase(s.begin(), std::find_if(s.begin(), s.end(), [](unsigned char c) { return !std::isspace(c); }));
@@ -53,13 +54,13 @@ std::vector<std::string> string_to_vec(const std::string& input, std::string_vie
 }
 
 
-std::string replace(std::string src, std::string_view search, std::string_view replace)
+std::string replace(std::string src, std::string_view search, std::string_view replace_str)
 {
     size_t pos = 0;
     while ((pos = src.find(search, pos) != std::string::npos))
     {
-        src.replace(pos, search.length(), replace);
-        pos += replace.length();
+        src.replace(pos, search.length(), replace_str);
+        pos += replace_str.length();
     }
     return src;
 }

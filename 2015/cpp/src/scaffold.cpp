@@ -27,7 +27,6 @@ void Scaffold::create()
     std::println("[INFO]: Scaffolding day: {}", m_day);
     createHeader();
     createSrc();
-    std::println("[INFO]: Scaffolded day: {} succesfully", m_day);
 }
 
 void Scaffold::createHeader()
@@ -74,9 +73,8 @@ void Scaffold::createSrc()
 {
     constexpr std::string_view Day      = "Day";
     constexpr std::string_view cpp_file = R"(#include "{2}{1}.hpp"
-
 #include "util.hpp"
-        {3}{1}::{3}{1}(std::string path) : path{{std::move(path)}}
+{3}{1}::{3}{1}(std::string path) : path{{std::move(path)}}
 {{
 }}
 std::variant<uint64_t, int64_t, std::string> {3}{1}::Part1(const std::string& input)
@@ -93,12 +91,12 @@ void {3}{1}::run(int part)
     if (part == 1)
     {{
         auto p1 = Part1(util::read_input(path));
-        std::println("Day N Part 1: {{}}", util::format_variant(p1));
+        std::println("Day {1} Part 1: {{}}", util::format_variant(p1));
     }}
     else if (part == 2)
     {{
         auto p2 = Part2(util::read_input(path));
-        std::println("Day N Part 2: {{}}", util::format_variant(p2));
+        std::println("Day {1} Part 2: {{}}", util::format_variant(p2));
     }}
 }}
 void {3}{1}::run_test(int part)
