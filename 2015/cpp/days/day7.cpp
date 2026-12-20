@@ -8,6 +8,7 @@ Day7::Day7(std::string path) : path{std::move(path)}
 }
 namespace
 {
+int      count = 0;
 uint16_t solve(const std::string& expression, std::map<std::string, std::string>& lookup_map)
 {
     auto tokens = expression | std::views::split(' ') | std::ranges::to<std::vector<std::string>>();
@@ -49,6 +50,8 @@ uint16_t solve(const std::string& expression, std::map<std::string, std::string>
         }
         else
         {
+            std::println("{}", count++);
+            // return solve(lookup_map.at(expression), lookup_map);
             lookup_map[expression] = std::to_string(solve(lookup_map[expression], lookup_map));
         }
     }

@@ -14,6 +14,7 @@ add_executable(main
         days/day5.cpp
         days/day6.cpp
         days/day7.cpp
+        days/day8.cpp
 )
 
 target_include_directories(main PUBLIC include days include/solution thirdparty)

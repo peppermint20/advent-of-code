@@ -7,6 +7,7 @@
 #include "day5.hpp"
 #include "day6.hpp"
 #include "day7.hpp"
+#include "day8.hpp"
 
 #include <filesystem>
 namespace fs = std::filesystem;
@@ -21,6 +22,7 @@ Days::Days()
     m_map[5] = std::make_unique<Day5>((root / "inputs/day5.txt").string());
     m_map[6] = std::make_unique<Day6>((root / "inputs/day6.txt").string());
     m_map[7] = std::make_unique<Day7>((root / "inputs/day7.txt").string());
+    m_map[8] = std::make_unique<Day8>((root / "inputs/day8.txt").string());
 }
 void Days::run(int day, int part)
 {
